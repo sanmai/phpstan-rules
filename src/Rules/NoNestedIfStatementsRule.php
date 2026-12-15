@@ -60,6 +60,10 @@ final class NoNestedIfStatementsRule implements Rule
             return [];
         }
 
+        if ([] === $node->stmts) {
+            return [];
+        }
+
         // More than two statements, it is a pass
         if (count($node->stmts) > self::EXACTLY_TWO) {
             return [];
