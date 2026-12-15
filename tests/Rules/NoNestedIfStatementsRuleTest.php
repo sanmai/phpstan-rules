@@ -64,4 +64,9 @@ final class NoNestedIfStatementsRuleTest extends SingleRuleTestCase
             24, // If with else block should be flagged (parent has else, contains single nested if)
         ]);
     }
+
+    public function test_empty_if(): void
+    {
+        $this->analyseExpectingErrorLines([__DIR__ . '/../Fixtures/NoNestedIf/empty_if.php'], []);
+    }
 }
