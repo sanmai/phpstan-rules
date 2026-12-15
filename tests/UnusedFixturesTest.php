@@ -56,6 +56,7 @@ final class UnusedFixturesTest extends TestCase
     {
         $result = take(new RuleTestsList())
             ->map(fn(SplFileInfo $file) => yield from $file->openFile('r'))
+            ->filter(strict: true)
             ->filter(fn(string $line) => str_contains($line, 'Fixtures'))
             ->cast(fn(string $line) => preg_match("#Fixtures/(.+)'#", $line, $matches) ? $matches[1] : null)
             ->filter(strict: true)
